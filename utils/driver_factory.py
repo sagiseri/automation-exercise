@@ -4,7 +4,6 @@ from selenium.webdriver.chrome.options import Options
 def create_driver(headless=False):
     options = Options()
 
-    # אם תרצה שהדפדפן יעבוד ברקע בלי חלון
     if headless:
         options.add_argument("--headless=new")
 
