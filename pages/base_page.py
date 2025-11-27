@@ -1,3 +1,4 @@
+from selenium.webdriver.support.select import Select
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 
@@ -17,3 +18,16 @@ class BasePage:
 
     def get_text(self, locator):
         return self.wait.until(EC.visibility_of_element_located(locator)).text
+
+    def select_dropdown(self, locator: tuple, value: str):
+        """בחר ערך מתפריט נפתח"""
+        element = self.wait.until(EC.visibility_of_element_located(locator))
+        Select(element).select_by_visible_text(value)
+
+    def is_visible(self, locator: tuple) -> bool:
+        """בדוק אם אלמנט נראה"""
+        try:
+            self.wait.until(EC.visibility_of_element_located(locator))
+            return True
+        except:
+            return False

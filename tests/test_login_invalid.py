@@ -1,16 +1,14 @@
-import os
+from config.config import BASE_URL
 import pytest
-from pages.login_page import LoginPage
+from pages.auth_page import AuthPage
 
 @pytest.mark.parametrize("email,password,expected_error", [
-    ("wrong@example.com", "wrongpass", "Login was unsuccessful"),
+    ("wrong@example.com", "wrongpass", "Your email or password is incorrect!"),
 ])
 def test_login_invalid(browser, email, password, expected_error):
-    base_url = os.getenv("BASE_URL", "https://demo.nopcommerce.com")
-    login_page = LoginPage(browser)
-    login_page.open(base_url)
+    login_page = AuthPage(browser)
+    login_page.open(BASE_URL)
     login_page.login(email, password)
 
-    # בדיקה שהודעת שגיאה מופיעה
-    error = login_page.get_error_message()
+    error = login_page.get_login_error()
     assert expected_error in error
