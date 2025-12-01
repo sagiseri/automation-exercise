@@ -20,14 +20,22 @@ class BasePage:
         return self.wait.until(EC.visibility_of_element_located(locator)).text
 
     def select_dropdown(self, locator: tuple, value: str):
-        """בחר ערך מתפריט נפתח"""
         element = self.wait.until(EC.visibility_of_element_located(locator))
         Select(element).select_by_visible_text(value)
 
     def is_visible(self, locator: tuple) -> bool:
-        """בדוק אם אלמנט נראה"""
         try:
             self.wait.until(EC.visibility_of_element_located(locator))
             return True
         except:
             return False
+
+    def scroll_into_view(self, locator):
+        element = self.wait.until(EC.presence_of_element_located(locator))
+        self.driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", element)
+        return element
+
+    def safe_click(self, locator):
+        element = self.scroll_into_view(locator)
+        self.wait.until(EC.element_to_be_clickable(locator))
+        element.click()

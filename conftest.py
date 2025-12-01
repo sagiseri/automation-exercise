@@ -25,7 +25,7 @@ def user_data():
 
 
 @pytest.fixture
-def default_user():
+def valid_user():
     return {
         "email": DEFAULT_EMAIL,
         "password": DEFAULT_PASSWORD

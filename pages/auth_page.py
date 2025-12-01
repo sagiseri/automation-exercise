@@ -21,13 +21,16 @@ class AuthPage(BasePage):
     def login(self, email, password):
         self.type(self.EMAIL_INPUT, email)
         self.type(self.PASSWORD_INPUT, password)
-        self.click(self.LOGIN_BUTTON)
+        self.safe_click(self.LOGIN_BUTTON)
 
-    def get_login_error(self):
+    def is_login_error_visible(self) -> bool:
+        return self.is_visible(self.ERROR_MESSAGE)
+
+    def get_login_error_text(self):
         return self.get_text(self.ERROR_MESSAGE)
 
     # ---------------- SIGNUP ----------------
     def signup_initial(self, name, email):
         self.type(self.SIGNUP_NAME_INPUT, name)
         self.type(self.SIGNUP_EMAIL_INPUT, email)
-        self.click(self.SIGNUP_BUTTON)
+        self.safe_click(self.SIGNUP_BUTTON)

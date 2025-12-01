@@ -10,5 +10,6 @@ def test_login_invalid(browser, email, password, expected_error):
     login_page.open(BASE_URL)
     login_page.login(email, password)
 
-    error = login_page.get_login_error()
-    assert expected_error in error
+    assert login_page.is_login_error_visible(), "Login error message not displayed"
+    error_text = login_page.get_login_error_text()
+    assert expected_error in error_text, f"Expected error '{expected_error}' but got '{error_text}'"

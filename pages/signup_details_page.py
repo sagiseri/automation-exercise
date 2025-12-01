@@ -35,12 +35,14 @@ class SignupDetailsPage(BasePage):
     ACCOUNT_DELETED_MSG = (By.CSS_SELECTOR, "[data-qa='account-deleted']")
 
     # ---------------- METHODS ----------------
+
     def select_title(self, title: str = "mr"):
+        """Select gender title using safe click."""
         title = title.lower()
         if title == "mr":
-            self.click(self.TITLE_MR)
+            self.safe_click(self.TITLE_MR)
         elif title == "mrs":
-            self.click(self.TITLE_MRS)
+            self.safe_click(self.TITLE_MRS)
         else:
             raise ValueError("title must be 'mr' or 'mrs'")
 
@@ -62,31 +64,60 @@ class SignupDetailsPage(BasePage):
         mobile_number: str = "",
         dob: tuple = (1, "January", 2000)
     ):
-        # Title
+        """
+        Fills the entire signup form:
+        - title
+        - password
+        - date of birth
+        - newsletter options
+        - address information
+        """
+
+        # ---------- TITLE ----------
         self.select_title(title)
 
-        # Account info
+        # ---------- ACCOUNT INFO ----------
         self.type(self.PASSWORD_INPUT_ACCOUNT, password)
         self.select_dropdown(self.DOB_DAY, str(dob[0]))
         self.select_dropdown(self.DOB_MONTH, str(dob[1]))
         self.select_dropdown(self.DOB_YEAR, str(dob[2]))
 
         if newsletter:
-            self.click(self.NEWSLETTER_CHECKBOX)
-        if offers:
-            self.click(self.OFFERS_CHECKBOX)
+            self.safe_click(self.NEWSLETTER_CHECKBOX)
 
-        # Address information
+        if offers:
+            self.safe_click(self.OFFERS_CHECKBOX)
+
+        # ---------- ADDRESS INFO ----------
         self.type(self.FIRST_NAME_INPUT, first_name)
         self.type(self.LAST_NAME_INPUT, last_name)
         self.type(self.COMPANY_INPUT, company)
         self.type(self.ADDRESS1_INPUT, address1)
         self.type(self.ADDRESS2_INPUT, address2)
+
+        # Country often requires scroll
+        self.scroll_into_view(self.COUNTRY_SELECT)
         self.select_dropdown(self.COUNTRY_SELECT, country)
+
         self.type(self.STATE_INPUT, state)
         self.type(self.CITY_INPUT, city)
         self.type(self.ZIPCODE_INPUT, zipcode)
         self.type(self.MOBILE_INPUT, mobile_number)
 
     def create_account(self):
-        self.click(self.CREATE_ACCOUNT_BUTTON)
+        """Click the 'Create Account' button safely."""
+        self.safe_click(self.CREATE_ACCOUNT_BUTTON)
+
+    def click_continue(self):
+        """Click continue button on 'Account Created' page."""
+        self.safe_click(self.CONTINUE_BUTTON)
+
+    def delete_account(self):
+        """Delete the account using safe click."""
+        self.safe_click(self.DELETE_ACCOUNT_BUTTON)
+
+    def is_account_created(self):
+        return self.is_visible(self.ACCOUNT_CREATED_MSG)
+
+    def is_account_deleted(self):
+        return self.is_visible(self.ACCOUNT_DELETED_MSG)
