@@ -39,3 +39,9 @@ class BasePage:
         element = self.scroll_into_view(locator)
         self.wait.until(EC.element_to_be_clickable(locator))
         element.click()
+
+    def wait_for_element(self, locator: tuple):
+        return self.wait.until(EC.visibility_of_element_located(locator))
+
+    def is_loaded(self) -> bool:
+        return self.is_visible(self.PAGE_IDENTIFIER)

@@ -4,7 +4,7 @@ from .base_page import BasePage
 class HomePage(BasePage):
 
     # ---------- General Elements ----------
-    HOME_BANNER = (By.CSS_SELECTOR, "div.slider")
+    PAGE_IDENTIFIER = (By.CSS_SELECTOR, "a[href='/' i][style*='color: orange']")
     LOGIN_BUTTON = (By.CSS_SELECTOR, "[href='/login']")
 
     # ---------- Logged-in User Elements ----------
@@ -15,15 +15,6 @@ class HomePage(BasePage):
     # ---------- Actions for Non-Logged Users ----------
     def go_to_login(self):
         self.safe_click(self.LOGIN_BUTTON)
-
-    def is_home_visible(self) -> bool:
-        """
-        Checks whether the home banner is visible.
-        Used to confirm that the user is on the homepage.
-        :return: True if the banner is visible, otherwise False.
-        """
-        return self.is_visible(self.HOME_BANNER)
-
     # ---------- Actions for Logged-In Users ----------
     def is_user_logged_in(self) -> bool:
         """Returns True if the 'Logged in as' label is visible, otherwise False."""

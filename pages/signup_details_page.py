@@ -3,12 +3,14 @@ from .base_page import BasePage
 
 class SignupDetailsPage(BasePage):
 
+    PAGE_IDENTIFIER = (By.ID, "password")
+
     # ---------- TITLE / GENDER ----------
     TITLE_MR = (By.ID, "id_gender1")
     TITLE_MRS = (By.ID, "id_gender2")
 
     # ---------- ACCOUNT INFO ----------
-    PASSWORD_INPUT_ACCOUNT = (By.ID, "password")
+    PASSWORD_INPUT_ACCOUNT = PAGE_IDENTIFIER
     DOB_DAY = (By.ID, "days")
     DOB_MONTH = (By.ID, "months")
     DOB_YEAR = (By.ID, "years")
@@ -29,13 +31,8 @@ class SignupDetailsPage(BasePage):
 
     # ---------- BUTTONS ----------
     CREATE_ACCOUNT_BUTTON = (By.CSS_SELECTOR, "[data-qa='create-account']")
-    ACCOUNT_CREATED_MSG = (By.CSS_SELECTOR, "[data-qa='account-created']")
-    CONTINUE_BUTTON = (By.CSS_SELECTOR, "[data-qa='continue-button']")
-    DELETE_ACCOUNT_BUTTON = (By.CSS_SELECTOR, "[data-qa='delete-account']")
-    ACCOUNT_DELETED_MSG = (By.CSS_SELECTOR, "[data-qa='account-deleted']")
 
     # ---------------- METHODS ----------------
-
     def select_title(self, title: str = "mr"):
         """Select gender title using safe click."""
         title = title.lower()
@@ -108,16 +105,3 @@ class SignupDetailsPage(BasePage):
         """Click the 'Create Account' button safely."""
         self.safe_click(self.CREATE_ACCOUNT_BUTTON)
 
-    def click_continue(self):
-        """Click continue button on 'Account Created' page."""
-        self.safe_click(self.CONTINUE_BUTTON)
-
-    def delete_account(self):
-        """Delete the account using safe click."""
-        self.safe_click(self.DELETE_ACCOUNT_BUTTON)
-
-    def is_account_created(self):
-        return self.is_visible(self.ACCOUNT_CREATED_MSG)
-
-    def is_account_deleted(self):
-        return self.is_visible(self.ACCOUNT_DELETED_MSG)

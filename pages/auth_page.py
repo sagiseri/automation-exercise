@@ -8,6 +8,7 @@ class AuthPage(BasePage):
     PASSWORD_INPUT = (By.CSS_SELECTOR, "[data-qa='login-password']")
     LOGIN_BUTTON = (By.CSS_SELECTOR, "[data-qa='login-button']")
     ERROR_MESSAGE = (By.CSS_SELECTOR, "form p[style*='color: red']")
+    PAGE_IDENTIFIER = EMAIL_INPUT
 
     # Signup locators
     SIGNUP_NAME_INPUT = (By.CSS_SELECTOR, "[data-qa='signup-name']")

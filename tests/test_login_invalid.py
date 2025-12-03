@@ -8,6 +8,9 @@ from pages.auth_page import AuthPage
 def test_login_invalid(browser, email, password, expected_error):
     login_page = AuthPage(browser)
     login_page.open(BASE_URL)
+
+    assert login_page.is_loaded(), "Login page did not load"
+
     login_page.login(email, password)
 
     assert login_page.is_login_error_visible(), "Login error message not displayed"
